@@ -1,4 +1,3 @@
-import { ArrowRight, Heart } from "lucide-react";
 import { Product } from "../_helpers/types";
 import ProductCard from "./ProductCard";
 

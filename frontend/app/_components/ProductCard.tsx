@@ -1,12 +1,12 @@
+import { ImageOff, ShoppingCart } from "lucide-react";
 import Link from "next/link";
-import { Heart, ImageOff, ShoppingCart } from "lucide-react";
 
 import Cartbutton from "./CartButton";
 
-import { Product } from "../_helpers/types";
 import Image from "next/image";
+import { Product } from "../_helpers/types";
 import { getCurrentUser } from "../_lib/auth";
-import { getProductLikes, isLikedProduct } from "../_lib/data-service";
+import { isLikedProduct } from "../_lib/data-service";
 import WishlistListButton from "./WishlistButton";
 
 type Props = {
@@ -35,7 +35,7 @@ async function ProductCard({ product }: Props) {
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:border-yellow-bg-yellow-500 hover:shadow-md">
-      <div className="relative flex aspect-[4/3] items-center justify-center bg-gray-100 p-4">
+      <div className="relative flex aspect-4/3 items-center justify-center bg-gray-100 p-4">
         {image ? (
           <Image
             src={`${process.env.NEXT_PUBLIC_API_URL}/images/products/${image}`}

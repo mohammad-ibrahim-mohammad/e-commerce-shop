@@ -1,11 +1,10 @@
-import WishList from "@/app/_components/WishList";
+import ProductsList from "@/app/_components/ProductsList";
 import { type Product } from "@/app/_helpers/types";
 import { getCurrentUser } from "@/app/_lib/auth";
 import { getLikedProducts } from "@/app/_lib/data-service";
 import { ArrowRight, Heart } from "lucide-react";
-import { redirect } from "next/navigation";
 import Link from "next/link";
-import ProductsList from "@/app/_components/ProductsList";
+import { redirect } from "next/navigation";
 
 async function Wishlist() {
   const user = await getCurrentUser();
