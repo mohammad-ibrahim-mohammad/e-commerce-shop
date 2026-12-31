@@ -1,5 +1,27 @@
 import { cookies } from "next/headers";
 
+export async function getProductsLength() {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/products/products-count`,
+  );
+
+  if (!res.ok) throw new Error("Count not get products length");
+
+  const { data } = await res.json();
+
+  return data.count;
+}
+
+export async function getCategories() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories`);
+
+  if (!res.ok) throw new Error("Could not get categories!");
+
+  const { data } = await res.json();
+
+  return data.categories;
+}
+
 export async function getLikedProducts() {
   const token = (await cookies()).get("jwt")?.value;
 
@@ -88,12 +110,31 @@ export const getCurrentUserOrders = async () => {
   return data.orders;
 };
 
-export const getProducts = async ({ sort }: { sort: string }) => {
+export const getProducts = async ({
+  sort,
+  categoryId,
+  page = "",
+  limit = "",
+}: {
+  sort?: string;
+  categoryId?: string;
+  page?: string;
+  limit?: string;
+}) => {
   const params = new URLSearchParams();
 
   if (sort) params.set("sort", sort);
 
-  const res = await fetch(`http://localhost:2000/products?${params}`);
+  if (categoryId) params.set("category", categoryId);
+
+  if (Number(page) > 0 && Number(limit) > 0) {
+    params.set("page", page);
+    params.set("limit", limit);
+  }
+
+  const res = await fetch(
+    `http://localhost:2000/products?${params.toString()}`,
+  );
 
   if (!res.ok) throw new Error("Could not get products!");
 

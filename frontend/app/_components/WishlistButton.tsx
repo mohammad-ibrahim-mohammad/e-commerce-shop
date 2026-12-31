@@ -8,10 +8,12 @@ function WishlistListButton({
   name,
   id,
   isLiked = false,
+  className,
 }: {
   name: string;
   id: number;
   isLiked: boolean;
+  className?: string;
 }) {
   const [isPending, startTransition] = useTransition();
 
@@ -35,7 +37,7 @@ function WishlistListButton({
           : `Add ${name} to wishlist`
       }
       aria-pressed={optimisticIsLiked}
-      className={`absolute right-3 top-3 z-10 flex items-center justify-center
+      className={`${className} absolute right-3 top-3 z-10 flex items-center justify-center
         rounded-full p-2.5 shadow-sm
         transition-all hover:cursor-pointer duration-200 ease-linear
         hover:scale-110 active:scale-95

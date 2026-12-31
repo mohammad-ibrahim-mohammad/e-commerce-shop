@@ -1,9 +1,9 @@
 import OrderItem from "@/app/_components/OrderItem";
-import { OrderItemType } from "@/app/_helpers/types";
+import { UserOrder } from "@/app/_helpers/types";
 import { getCurrentUserOrders } from "@/app/_lib/data-service";
 
 async function Orders() {
-  const orders: OrderItemType[] = await getCurrentUserOrders();
+  const orders: UserOrder[] = await getCurrentUserOrders();
 
   if (!orders.length) return <p className="">There is no orders yeat.</p>;
 

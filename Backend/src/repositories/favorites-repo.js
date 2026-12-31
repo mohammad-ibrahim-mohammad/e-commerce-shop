@@ -1,11 +1,15 @@
 import pool from "../db/pool.js";
 
 class FavoritesRepo {
-  static async find() {
-    const { rows } = await pool.query(`
+  static async find({ userId }) {
+    const { rows } = await pool.query(
+      `
       SELECT *
-      FROM favorites;
-    `);
+      FROM favorites
+      WHERE user_id = $1;
+    `,
+      [userId],
+    );
 
     return rows;
   }

@@ -40,10 +40,10 @@ app.use(authRouter);
 app.use(paymentRouter);
 app.use("/orders", orderRouter);
 app.use("/favorites", favoriteRouter);
-app.use(productRouter);
+app.use("/categories", categoryRouter);
+app.use("/products",productRouter);
 app.use(userRouter);
 app.use(tagsRouter);
-app.use(categoryRouter);
 app.use(brandRouter);
 app.use(globalErrorHandler);
 

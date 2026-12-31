@@ -43,7 +43,7 @@ async function Wishlist() {
           </p>
         </div>
         <p className="bg-white px-2 md:px-4 py-1 text-xs md:text-md text-gray-700 w-fit h-fit rounded-full border border-gray-200 font-semibold shadow-xs">
-          6 items saved
+          {products.length} items saved
         </p>
       </div>
       <div className="border-t border-t-gray-200 pt-10">

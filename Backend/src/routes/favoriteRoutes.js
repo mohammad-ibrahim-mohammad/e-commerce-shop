@@ -2,7 +2,7 @@ import { Router } from "express";
 import { protect } from "../middlewares/protect.js";
 import {
   createLike,
-  getLikedProducts,
+  getUserLikedProducts,
   isLikedProduct,
   numberOfProductLikes,
 } from "../controllers/favoritesController.js";
@@ -10,7 +10,7 @@ import {
 const router = Router();
 
 router.route("/").post(protect, createLike);
-router.route("/").get(protect, getLikedProducts);
+router.route("/").get(protect, getUserLikedProducts);
 router.route("/:productId/isLiked").get(protect, isLikedProduct);
 router.route("/:productId").get(protect, numberOfProductLikes);
 

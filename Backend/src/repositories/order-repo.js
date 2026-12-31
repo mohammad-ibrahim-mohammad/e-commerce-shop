@@ -15,25 +15,15 @@ class OrderRepo {
       `
     SELECT
     o.*,
+    COALESCE(SUM(oi.quantity), 0) AS items_count
 
-    COALESCE(
-        JSON_AGG(JSON_BUILD_OBJECT(${orderItemObject})) FILTER (WHERE oi.id IS NOT NULL),
-        '[]'::JSON
-    ) AS order_items
+    FROM orders o
+    LEFT JOIN order_items oi
+        ON oi.order_id = o.id
 
-FROM orders o
-
-LEFT JOIN order_items oi
-    ON oi.order_id = o.id
-
-LEFT JOIN products p
-    ON oi.product_id = p.id
-
-WHERE o.user_id = $1
-
-GROUP BY o.id
-
-ORDER BY o.created_at DESC;
+    WHERE o.user_id = $1
+    GROUP BY o.id
+    ORDER BY o.created_at DESC;
       `,
       [user_id],
     );
@@ -124,3 +114,36 @@ ORDER BY o.created_at DESC;
 }
 
 export default OrderRepo;
+
+/*
+static async find({ user_id }) {
+    const { rows } = await pool.query(
+      `
+    SELECT
+    o.*,
+
+    COALESCE(
+        JSON_AGG(JSON_BUILD_OBJECT(${orderItemObject})) FILTER (WHERE oi.id IS NOT NULL),
+        '[]'::JSON
+    ) AS order_items
+
+FROM orders o
+
+LEFT JOIN order_items oi
+    ON oi.order_id = o.id
+
+LEFT JOIN products p
+    ON oi.product_id = p.id
+
+WHERE o.user_id = $1
+
+GROUP BY o.id
+
+ORDER BY o.created_at DESC;
+      `,
+      [user_id],
+    );
+
+    return rows;
+  }
+*/

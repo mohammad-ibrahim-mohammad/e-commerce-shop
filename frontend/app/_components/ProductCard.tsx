@@ -68,7 +68,7 @@ async function ProductCard({ product }: Props) {
         <h3 className="line-clamp-2 text-sm font-semibold text-gray-900">
           <Link
             href={`/products/${id}`}
-            className="after:absolute after:inset-0"
+            className="after:absolute after:inset-0 truncate"
           >
             {name}
           </Link>

@@ -1,11 +1,10 @@
-import { ArrowRight, Car } from "lucide-react";
-import { formatDate, formatPrice } from "../_helpers/constants";
-import { OrderItemType } from "../_helpers/types";
-import CheckoutItem from "./CheckoutItem";
+import { ArrowRight, Car, Package } from "lucide-react";
 import Link from "next/link";
+import { formatDate, formatPrice } from "../_helpers/constants";
+import { UserOrder } from "../_helpers/types";
 
 type Props = {
-  order: OrderItemType;
+  order: UserOrder;
 };
 
 // ("pending", "paid", "shipped", "delivered", "cancelled");
@@ -65,11 +64,13 @@ function OrderItem({ order }: Props) {
           </span>
         </p>
       </div>
-      <ul className="divide-y divide-gray-200 border-t border-t-gray-200 py-4">
-        {order.order_items.map((orderItem) => (
-          <CheckoutItem key={orderItem.id} item={orderItem} />
-        ))}
-      </ul>
+
+      <div className="flex items-center gap-2 border-t border-t-gray-200 py-4">
+        <Package className="size-5" />
+        <p className="font-semibold text-md">
+          {order.items_count} items ordered
+        </p>
+      </div>
 
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:items-between border-t border-t-gray-200 pt-4 items-center">
         <p className="text-sm text-gray-600 font-semibold">

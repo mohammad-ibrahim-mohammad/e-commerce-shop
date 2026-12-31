@@ -65,13 +65,7 @@ export const updateCategory = catchAsync(async (req, res, next) => {
 export const deleteCategory = catchAsync(async (req, res, next) => {
   const { categoryId } = req.params;
 
-  const category = await CategoryRepo.delete(categoryId);
-
-  if (!category)
-    return res.status(404).json({
-      status: "fail",
-      message: "Category not found!.",
-    });
+  await CategoryRepo.delete(categoryId);
 
   res.status(204).send();
 });

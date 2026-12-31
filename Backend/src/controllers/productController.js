@@ -11,23 +11,10 @@ export const getProductsAddedThisMonth = catchAsync(async (req, res, next) => {
   });
 });
 export const getProducts = catchAsync(async (req, res, next) => {
-  let { sort = "id", limit, category, brand } = req.query;
-  const direction = sort.startsWith("-") ? "DESC" : "ASC";
-  const sortBy = sort.replace(/^-/, "");
-  const categoriesFilter = !category
-    ? []
-    : Array.isArray(category)
-      ? category
-      : [category];
-  const brandsFilter = !brand ? [] : Array.isArray(brand) ? brand : [brand];
+  const { category: category_id, sort, page, limit } = req.query;
+  console.log(req.query);
 
-  const products = await ProductRepo.find(
-    sortBy,
-    direction,
-    limit,
-    categoriesFilter,
-    brandsFilter,
-  );
+  const products = await ProductRepo.find({ category_id, sort, page, limit });
 
   res.status(200).json({
     status: "success",
@@ -138,4 +125,14 @@ export const deleteProduct = catchAsync(async (req, res) => {
     });
 
   res.status(204).send();
+});
+
+export const getProductsLength = catchAsync(async (req, res, next) => {
+  const count = await ProductRepo.productsLength();
+  console.log(count);
+
+  res.status(200).json({
+    status: "success",
+    data: { ...count },
+  });
 });

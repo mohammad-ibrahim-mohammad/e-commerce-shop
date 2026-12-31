@@ -59,7 +59,7 @@ export type Order = {
   }[];
 };
 
-export type OrderItemType = {
+export type UserOrder = {
   id: number;
   user_id: number;
   shipping_name: string;
@@ -70,13 +70,29 @@ export type OrderItemType = {
   created_at: Date;
   updated_at: Date;
   status: string;
-  order_items: Order_ItemsItemType[];
+  items_count: number;
 };
-export type Order_ItemsItemType = {
+export type OrderDetailsType = {
+  id: number;
+  user_id: number;
+  shipping_name: string;
+  shipping_email: string;
+  shipping_phone: string;
+  shipping_address: string;
+  total_price: number;
+  created_at: Date;
+  updated_at: Date;
+  status: string;
+  order_items: OrderItemType[];
+};
+export type OrderItemType = {
   id: number;
   name: string;
+  sku: string;
   description: string;
   images: string[];
   quantity: number;
   unit_price: number;
 };
+
+export type CategoryType = { id: number; name: string };

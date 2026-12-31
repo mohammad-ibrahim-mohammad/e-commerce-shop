@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDownWideNarrow, ChevronDown } from "lucide-react";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 
 interface SortOption {
@@ -27,25 +28,37 @@ function Sort() {
   function handleSort(value: string) {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (value) params.set("sort", value);
-    else params.delete("sort");
+    if (value) {
+      params.set("sort", value);
+      params.set("page", "1");
+    } else params.delete("sort");
 
     router.push(`${pathname}?${params.toString()}`);
   }
 
   return (
-    <div className="mb-6 flex items-center justify-between rounded bg-white p-4 shadow-sm">
+    <div className="relative">
       <select
         value={sort}
         onChange={(e) => handleSort(e.target.value)}
-        className="rounded border bg-gray-50 px-4 py-2 focus:ring-0"
+        className="appearance-none rounded-full border border-gray-200 bg-white pl-10 pr-10 py-2 text-sm font-medium outline-none transition-all duration-200 hover:border-gray-400 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20 cursor-pointer"
       >
         {sortBy.map((option) => (
           <option key={option.value} value={option.value}>
-            Sort by {option.label}
+            {option.label}
           </option>
         ))}
       </select>
+
+      <ArrowDownWideNarrow
+        size={16}
+        className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500"
+      />
+
+      <ChevronDown
+        size={16}
+        className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500"
+      />
     </div>
   );
 }

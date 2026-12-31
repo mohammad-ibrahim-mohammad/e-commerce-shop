@@ -2,64 +2,50 @@ import pool from "../db/pool.js";
 import AppError from "../utils/AppError.js";
 
 class ProductRepo {
-  static async find(sortBy, direction, limit, categories, brands) {
-    const fields = sortBy.split(",").map((field) => field.trim());
+  static async find({ category_id, sort = "created_at", page, limit }) {
+    let values = [];
+    let categoryFilter = "";
+    let sortBy = "";
+    let pagenation = "";
 
-    const { rows: tableRows } = await pool.query(`
-    SELECT column_name
-    FROM information_schema.columns
-    WHERE table_schema = 'public'
-      AND table_name = 'products';
-  `);
-
-    const allowedFields = new Set(
-      tableRows.map((column) => column.column_name),
-    );
-
-    for (const field of fields) {
-      if (!allowedFields.has(field)) {
-        throw new Error(`Invalid sort field: ${field}`);
-      }
+    // Filter
+    if (category_id) {
+      values.push(category_id);
+      categoryFilter = ` WHERE category_id = $${values.indexOf(category_id) + 1}`;
     }
 
-    const conditions = [];
-    const values = [];
+    // Sort
+    const allowedSortColumns = ["created_at", "regular_price", "name"];
+    const isDescending = sort.startsWith("-");
 
-    if (categories.length > 0) {
-      values.push(categories);
-      conditions.push(`c.name = ANY($${values.length})`);
+    const column = isDescending ? sort.slice(1) : sort;
+
+    if (!allowedSortColumns.includes(column))
+      throw new Error("Invalid sort input!");
+
+    const direction = isDescending ? "DESC" : "ASC";
+
+    sortBy = ` ORDER BY ${column} ${direction}`;
+
+    // Pagination
+    if (page > 0 && limit > 0) {
+      const offset = (page - 1) * limit;
+      values.push(limit);
+      const limitIndex = values.length;
+
+      values.push(offset);
+      const offsetIndex = values.length;
+
+      pagenation = ` LIMIT $${limitIndex} OFFSET $${offsetIndex}`;
     }
-
-    if (brands.length > 0) {
-      values.push(brands);
-      conditions.push(`b.name = ANY($${values.length})`);
-    }
-
-    let limitQuery = "";
-
-    if (limit !== undefined && limit !== null && limit !== "") {
-      values.push(Number(limit));
-      limitQuery = `LIMIT $${values.length}`;
-    }
-    const filters = conditions.length
-      ? `WHERE ${conditions.join(" AND ")}`
-      : "";
 
     const { rows } = await pool.query(
       `
-    SELECT DISTINCT
-      p.*,
-      b.name AS brand_name
-    FROM products AS p
-    JOIN product_categories AS pc
-      ON p.id = pc.product_id
-    JOIN categories AS c
-      ON c.id = pc.category_id
-    JOIN brands AS b
-      ON b.id = p.brand_id
-    ${filters}
-    ORDER BY ${fields.map((field) => `p.${field}`).join(", ")} ${direction}
-    ${limitQuery};
+    SELECT *
+    FROM products
+    ${categoryFilter}
+    ${sortBy}
+    ${pagenation};
     `,
       values,
     );
@@ -221,6 +207,89 @@ class ProductRepo {
 
     return rows[0];
   }
+
+  static async productsLength() {
+    const { rows } = await pool.query(`
+      SELECT COUNT(*) 
+      FROM products;
+      `);
+
+    return rows[0];
+  }
 }
 
 export default ProductRepo;
+
+/*
+static async find(
+    sortBy,
+    direction,
+    limit,
+    categories,
+    brands,
+    category_id = "",
+  ) {
+    const fields = sortBy.split(",").map((field) => field.trim());
+
+    const { rows: tableRows } = await pool.query(`
+    SELECT column_name
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'products';
+  `);
+
+    const allowedFields = new Set(
+      tableRows.map((column) => column.column_name),
+    );
+
+    for (const field of fields) {
+      if (!allowedFields.has(field)) {
+        throw new Error(`Invalid sort field: ${field}`);
+      }
+    }
+
+    const conditions = [];
+    const values = [];
+
+    if (categories.length > 0) {
+      values.push(categories);
+      conditions.push(`c.name = ANY($${values.length})`);
+    }
+
+    if (brands.length > 0) {
+      values.push(brands);
+      conditions.push(`b.name = ANY($${values.length})`);
+    }
+
+    let limitQuery = "";
+
+    if (limit !== undefined && limit !== null && limit !== "") {
+      values.push(Number(limit));
+      limitQuery = `LIMIT $${values.length}`;
+    }
+    const filters = conditions.length
+      ? `WHERE ${conditions.join(" AND ")}`
+      : "";
+
+    const { rows } = await pool.query(
+      `
+    SELECT DISTINCT
+      p.*,
+      b.name AS brand_name
+    FROM products AS p
+    JOIN product_categories AS pc
+      ON p.id = pc.product_id
+    JOIN categories AS c
+      ON c.id = pc.category_id
+    JOIN brands AS b
+      ON b.id = p.brand_id
+    ${filters}
+    ORDER BY ${fields.map((field) => `p.${field}`).join(", ")} ${direction}
+    ${limitQuery};
+    `,
+      values,
+    );
+
+    return rows;
+  }
+*/

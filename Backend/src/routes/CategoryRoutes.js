@@ -9,10 +9,10 @@ import {
 
 const router = express.Router();
 
-router.route("/categories").get(getCategories);
-router.route("/categories/:categoryId").get(getCategory);
-router.route("/categories").post(createCategory);
-router.route("/categories/:categoryId").put(updateCategory);
-router.route("/categories/:categoryId").delete(deleteCategory);
+router.route("/").get(getCategories);
+router.route("/:categoryId").get(getCategory);
+router.route("/").post(createCategory);
+router.route("/:categoryId").put(updateCategory);
+router.route("/:categoryId").delete(deleteCategory);
 
 export default router;

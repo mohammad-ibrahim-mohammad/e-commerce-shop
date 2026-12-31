@@ -58,7 +58,7 @@ export const isLikedProduct = catchAsync(async (req, res, next) => {
   });
 });
 
-export const getLikedProducts = catchAsync(async (req, res, next) => {
+export const getUserLikedProducts = catchAsync(async (req, res, next) => {
   const products = await FavoritesRepo.findLikedProducts({
     userId: req.user.id,
   });
